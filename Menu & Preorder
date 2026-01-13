@@ -1,0 +1,252 @@
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --bg: #050505;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --accent-fire: #ff5f1f;
+        --sativa: #ffb400;
+        --indica: #a855f7;
+        --hybrid: #22c55e;
+        --text-main: #f4f4f5;
+        --text-dim: #d1d1d6;
+        --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    body {
+        margin: 0;
+        background-color: #000;
+        color: var(--text-main);
+        font-family: 'Outfit', sans-serif;
+        overflow-x: hidden;
+        padding-bottom: 80px;
+        background: linear-gradient(45deg, #050505, #120500, #0a0400, #050505);
+        background-size: 400% 400%;
+        animation: fireGradient 10s ease infinite;
+    }
+
+    @keyframes fireGradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    header { text-align: center; padding: 60px 0 30px; }
+
+    /* GLOWING LOGO */
+    .logo-img { 
+        max-width: 400px; 
+        width: 90%; 
+        filter: drop-shadow(0 0 15px rgba(255, 95, 31, 0.5));
+        animation: logoGlow 3s infinite ease-in-out;
+    }
+
+    @keyframes logoGlow {
+        0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 95, 31, 0.4)); transform: scale(1); }
+        50% { filter: drop-shadow(0 0 35px rgba(255, 95, 31, 0.9)); transform: scale(1.03); }
+    }
+
+    .subtitle { color: var(--text-dim); text-transform: uppercase; letter-spacing: 7px; font-size: 0.9rem; font-weight: 700; margin-top: 15px; }
+
+    /* FORCED SINGLE COLUMN FOR IPHONE */
+    .container { width: 100%; display: block; padding: 0; }
+
+    @media (min-width: 850px) {
+        .container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; padding: 0 20px; max-width: 1100px; margin: 0 auto; }
+    }
+
+    @media (min-width: 1300px) {
+        .container { grid-template-columns: repeat(3, 1fr); max-width: 1500px; }
+    }
+
+    .menu-item {
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        padding: 40px 20px;
+        margin-bottom: 12px;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @media (min-width: 850px) {
+        .menu-item:hover { transform: translateY(-10px); border-color: var(--accent-fire); background: rgba(255, 95, 31, 0.08); }
+    }
+
+    @media (max-width: 849px) {
+        .menu-item { border-radius: 0; }
+        .menu-item:active { transform: scale(0.98); }
+    }
+
+    @media (min-width: 600px) {
+        .menu-item { border-radius: 32px; margin: 0 10px 30px; }
+    }
+
+    .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .item-name { font-size: 2.8rem; font-weight: 800; margin: 0; letter-spacing: -1px; }
+
+    .lineage { color: var(--accent-fire); font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; display: block; }
+    .description { font-size: 1.25rem; font-weight: 500; margin-bottom: 30px; color: #fff; line-height: 1.4; }
+
+    .badge { font-size: 0.8rem; font-weight: 800; padding: 8px 14px; border-radius: 10px; text-transform: uppercase; }
+    .type-sativa { background: var(--sativa); color: #000; }
+    .type-indica { background: var(--indica); color: #fff; }
+    .type-hybrid { background: var(--hybrid); color: #fff; }
+    .type-soon { background: #444; color: #fff; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .pricing-grid.single { grid-template-columns: 1fr; }
+
+    .price-tier {
+        background: rgba(0, 0, 0, 0.5);
+        border-radius: 16px;
+        padding: 15px 5px;
+        text-align: center;
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* SOLD OUT LOGIC */
+    .sold-out { opacity: 0.3; border: 1px dashed #ff4444 !important; }
+    .sold-out .tier-price { color: #ff4444; text-decoration: line-through; }
+
+    .tier-name { display: block; font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; margin-bottom: 5px; }
+    .tier-price { font-size: 1.8rem; font-weight: 900; line-height: 1; margin-bottom: 5px; display: block; color: #fff; }
+    
+    .case-count { 
+        display: block; font-size: 0.75rem; color: var(--accent-fire); font-weight: 900; text-transform: uppercase;
+        border-top: 1px solid rgba(255,255,255,0.1); padding-top: 6px; margin-top: 6px;
+    }
+
+    footer { text-align: center; padding: 80px 20px; font-size: 1.1rem; color: var(--text-dim); letter-spacing: 4px; font-weight: 800; }
+</style>
+
+<header>
+    <img src="https://i.ibb.co/DPZY4CVM/logo.png" alt="FYRE Logo" class="logo-img">
+    <p class="subtitle">Curated Premium Menu</p>
+</header>
+
+<div class="container">
+
+    <div class="menu-item" style="border-style: dashed; opacity: 0.8;">
+        <div class="header-row">
+            <h3 class="item-name">Uptown Piff</h3>
+            <span class="badge type-soon">Soon</span>
+        </div>
+        <span class="lineage">The Legendary NYC Haze</span>
+        <p class="description">Authentic NYC incense and frankincense notes with that unmistakable electric piff head-high.</p>
+        <div class="pricing-grid">
+            <div class="price-tier"><span class="tier-name">3.5g</span><span class="tier-price">TBA</span><span class="case-count">Case 24</span></div>
+            <div class="price-tier"><span class="tier-name">1g Roll</span><span class="tier-price">TBA</span><span class="case-count">Case 50</span></div>
+            <div class="price-tier"><span class="tier-name">5-Pack</span><span class="tier-price">TBA</span><span class="case-count">Case 20</span></div>
+        </div>
+    </div>
+
+    <div class="menu-item" style="border-style: dashed; opacity: 0.8;">
+        <div class="header-row">
+            <h3 class="item-name">Grapefruit Chem</h3>
+            <span class="badge type-soon">Soon</span>
+        </div>
+        <span class="lineage">Grapefruit × Chemdawg</span>
+        <p class="description">A potent fusion of tart citrus and classic chemical funk. Arriving soon.</p>
+        <div class="pricing-grid single">
+            <div class="price-tier"><span class="tier-name">3.5g Flower</span><span class="tier-price">TBA</span><span class="case-count">Case 24</span></div>
+        </div>
+    </div>
+
+    <div class="menu-item">
+        <div class="header-row">
+            <h3 class="item-name">BX Runtz</h3>
+            <span class="badge type-hybrid">Hybrid</span>
+        </div>
+        <span class="lineage">Gelato 33 × Zkittlez</span>
+        <p class="description">Sweet tropical fruit and creamy gelato flavors. Balanced effects for any session.</p>
+        <div class="pricing-grid">
+            <div class="price-tier"><span class="tier-name">3.5g</span><span class="tier-price">$25</span><span class="case-count">Case 24</span></div>
+            <div class="price-tier"><span class="tier-name">1g Roll</span><span class="tier-price">$7</span><span class="case-count">Case 50</span></div>
+            <div class="price-tier"><span class="tier-name">5-Pack</span><span class="tier-price">$20</span><span class="case-count">Case 20</span></div>
+        </div>
+    </div>
+
+    <div class="menu-item">
+        <div class="header-row">
+            <h3 class="item-name">Sour Joker</h3>
+            <span class="badge type-sativa">Sativa</span>
+        </div>
+        <span class="lineage">Sour Diesel × Amnesia Haze</span>
+        <p class="description">Sharp diesel funk mixed with bright citrus. An energetic, heady profile.</p>
+        <div class="pricing-grid">
+            <div class="price-tier"><span class="tier-name">3.5g</span><span class="tier-price">$25</span><span class="case-count">Case 24</span></div>
+            <div class="price-tier"><span class="tier-name">1g Roll</span><span class="tier-price">$7</span><span class="case-count">Case 50</span></div>
+            <div class="price-tier"><span class="tier-name">5-Pack</span><span class="tier-price">$20</span><span class="case-count">Case 20</span></div>
+        </div>
+    </div>
+
+    <div class="menu-item">
+        <div class="header-row">
+            <h3 class="item-name">Purple Toast</h3>
+            <span class="badge type-indica">Indica</span>
+        </div>
+        <span class="lineage">Purple Punch × French Toast</span>
+        <p class="description">Rich grape sweetness with bakery-style notes. Smooth berry finish.</p>
+        <div class="pricing-grid">
+            <div class="price-tier sold-out"><span class="tier-name">3.5g</span><span class="tier-price">OUT</span><span class="case-count">SOLD</span></div>
+            <div class="price-tier"><span class="tier-name">1g Roll</span><span class="tier-price">$7</span><span class="case-count">Case 50</span></div>
+            <div class="price-tier"><span class="tier-name">5-Pack</span><span class="tier-price">$20</span><span class="case-count">Case 20</span></div>
+        </div>
+    </div>
+
+    <div class="menu-item">
+        <div class="header-row">
+            <h3 class="item-name">Purple Haze</h3>
+            <span class="badge type-sativa">Sativa</span>
+        </div>
+        <span class="lineage">Thai × Haze</span>
+        <p class="description">Floral haze aromas with subtle berry. A timeless cerebral experience.</p>
+        <div class="pricing-grid single">
+            <div class="price-tier"><span class="tier-name">3.5g Flower</span><span class="tier-price">$25</span><span class="case-count">Case 24</span></div>
+        </div>
+    </div>
+
+    <div class="menu-item">
+        <div class="header-row">
+            <h3 class="item-name">Permanent Cream</h3>
+            <span class="badge type-indica">Indica</span>
+        </div>
+        <span class="lineage">Permanent Marker × Cream Smoothie</span>
+        <p class="description">Sharp, gassy notes with a dessert-like creaminess. Heavy and relaxing.</p>
+        <div class="pricing-grid single">
+            <div class="price-tier"><span class="tier-name">1 Gram Pre Roll</span><span class="tier-price">$7</span><span class="case-count">Case 50</span></div>
+        </div>
+    </div>
+
+    <div class="menu-item">
+        <div class="header-row">
+            <h3 class="item-name">Sour Crunch</h3>
+            <span class="badge type-sativa">Sativa</span>
+        </div>
+        <span class="lineage">Diesel × Crunch Berries</span>
+        <p class="description">Blends classic diesel punch with sweet berry cereal flavors.</p>
+        <div class="pricing-grid single">
+            <div class="price-tier"><span class="tier-name">1 Gram Pre Roll</span><span class="tier-price">$7</span><span class="case-count">Case 50</span></div>
+        </div>
+    </div>
+
+    <div class="menu-item">
+        <div class="header-row">
+            <h3 class="item-name">Sugared Haze</h3>
+            <span class="badge type-sativa">Sativa</span>
+        </div>
+        <span class="lineage">Factory × Purple Haze</span>
+        <p class="description">Light, sweet, and aromatic with sugary berry notes.</p>
+        <div class="pricing-grid single">
+            <div class="price-tier"><span class="tier-name">1 Gram Pre Roll</span><span class="tier-price">$7</span><span class="case-count">Case 50</span></div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>MUST BE 21+ • FYRE BY FARM2HAND</p>
+</footer>
